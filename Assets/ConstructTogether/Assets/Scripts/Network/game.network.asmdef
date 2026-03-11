@@ -1,0 +1,17 @@
+{
+    "name": "game.network",
+    "rootNamespace": "",
+    "references": [
+        "GUID:894a6cc6ed5cd2645bb542978cbed6a9",
+        "GUID:30817c1a0e6d646d99c048fc403f5979"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
