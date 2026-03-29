@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 8628897117500737022}
   - component: {fileID: 5308084461993759300}
   - component: {fileID: 4695097746636042179}
+  - component: {fileID: 4998215578046902521}
+  - component: {fileID: 828908308143380591}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -63,6 +65,58 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ff3ba0becae47b8b9381191598957c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Mirror.Components::Mirror.NetworkTransformReliable
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  target: {fileID: 5451979133987029003}
+  syncPosition: 1
+  syncRotation: 1
+  syncScale: 0
+  onlySyncOnChange: 1
+  compressRotation: 1
+  interpolatePosition: 1
+  interpolateRotation: 1
+  interpolateScale: 1
+  coordinateSpace: 0
+  timelineOffset: 1
+  showGizmos: 0
+  showOverlay: 0
+  overlayColor: {r: 0, g: 0, b: 0, a: 0.5}
+  onlySyncOnChangeCorrectionMultiplier: 2
+  useFixedUpdate: 0
+  rotationSensitivity: 0.01
+  positionPrecision: 0.01
+  scalePrecision: 0.01
+--- !u!114 &4998215578046902521
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3662528541055107072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 072b9718da1b4cb09517dcc3ba753e65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ConstructTogether.Assets.Scripts.Car.CarPhysics.CarController
+  syncDirection: 0
+  syncMode: 0
+  syncInterval: 0
+  rb: {fileID: 4600034211331662784}
+  moveForce: 50000
+  turnTorque: 20000
+--- !u!114 &828908308143380591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3662528541055107072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb803efbe62c34d7baece46c9ffebad9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Mirror.Components::Mirror.NetworkRigidbodyReliable
   syncDirection: 1
   syncMode: 0
   syncInterval: 0
@@ -93,6 +147,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8628897117500737022}
     m_Modifications:
+    - target: {fileID: 278294038041816485, guid: 43a71e81d3e3d264fbc00f46d1ac5994, type: 3}
+      propertyPath: rayPoint
+      value: 
+      objectReference: {fileID: 287714846532996926}
+    - target: {fileID: 3567154430571014745, guid: 43a71e81d3e3d264fbc00f46d1ac5994, type: 3}
+      propertyPath: rayPoint
+      value: 
+      objectReference: {fileID: 8601676019633731489}
+    - target: {fileID: 4147578711614880279, guid: 43a71e81d3e3d264fbc00f46d1ac5994, type: 3}
+      propertyPath: rayPoint
+      value: 
+      objectReference: {fileID: 4341118440996172885}
+    - target: {fileID: 4347610369020867183, guid: 43a71e81d3e3d264fbc00f46d1ac5994, type: 3}
+      propertyPath: m_Mass
+      value: 1000
+      objectReference: {fileID: 0}
     - target: {fileID: 5199995125857112484, guid: 43a71e81d3e3d264fbc00f46d1ac5994, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -142,8 +212,28 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 43a71e81d3e3d264fbc00f46d1ac5994, type: 3}
+--- !u!4 &287714846532996926 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 35291051466874513, guid: 43a71e81d3e3d264fbc00f46d1ac5994, type: 3}
+  m_PrefabInstance: {fileID: 253127534661226927}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4341118440996172885 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4592979056863159802, guid: 43a71e81d3e3d264fbc00f46d1ac5994, type: 3}
+  m_PrefabInstance: {fileID: 253127534661226927}
+  m_PrefabAsset: {fileID: 0}
+--- !u!54 &4600034211331662784 stripped
+Rigidbody:
+  m_CorrespondingSourceObject: {fileID: 4347610369020867183, guid: 43a71e81d3e3d264fbc00f46d1ac5994, type: 3}
+  m_PrefabInstance: {fileID: 253127534661226927}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &5451979133987029003 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5199995125857112484, guid: 43a71e81d3e3d264fbc00f46d1ac5994, type: 3}
+  m_PrefabInstance: {fileID: 253127534661226927}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8601676019633731489 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8420606378050709006, guid: 43a71e81d3e3d264fbc00f46d1ac5994, type: 3}
   m_PrefabInstance: {fileID: 253127534661226927}
   m_PrefabAsset: {fileID: 0}

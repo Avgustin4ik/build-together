@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 using ParrelSync;
-public class MyMultiplayerTestScript: MonoBehaviour
+public class ParallelSyncManager: MonoBehaviour
 {
     private void Start()
     {
