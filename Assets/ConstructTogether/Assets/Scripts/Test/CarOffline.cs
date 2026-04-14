@@ -13,6 +13,7 @@ namespace ConstructTogether.Assets.Scripts.Test
         public float turnTorque = 300f;
         public static Action<Transform> OnSpawn;
         private Transform _transformToMove;
+        [SerializeField] private Suspension[] suspensions;
 
         private void Start()
         {
@@ -26,6 +27,7 @@ namespace ConstructTogether.Assets.Scripts.Test
             float turn    = _carInputController.move.ReadValue<Vector2>().x;
             CmdSendInput(forward, turn);
         }
+        
 
         void CmdSendInput(float forward, float turn)
         {

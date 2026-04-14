@@ -1,5 +1,4 @@
-﻿using System;
-using Sirenix.OdinInspector;
+﻿using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace ConstructTogether.Assets.Scripts.Car.CarPhysics
@@ -10,32 +9,44 @@ namespace ConstructTogether.Assets.Scripts.Car.CarPhysics
         [SerializeField] private Transform rayPoint;
         [Header("Settings")]
         [SerializeField] private LayerMask drivableLayer;
-        [SerializeField] [InlineEditor]
+        [SerializeField] 
+        [InlineEditor]
         private SuspensionSettings suspensionSettings;
-
+        public bool IsGrounded { get; private set; }
         private void FixedUpdate()
         {
             CalculateForce();
         }
-
-
+        
+        
         private void CalculateForce()
         {
-            var forceToApply = suspensionSettings.CalculateSuspensionForce(rayPoint, drivableLayer);
-            carRigidbody.AddForceAtPosition(rayPoint.up * forceToApply, rayPoint.position);
+            var suspensionForce = suspensionSettings.CalculateSuspensionForce(rayPoint, drivableLayer);
+            if(suspensionForce == 0)
+            {
+                IsGrounded = false;
+                return;
+            }
+            var springVelocity = carRigidbody.GetPointVelocity(rayPoint.position);
+            var damperForce = suspensionSettings.CalculateDamperForce(rayPoint, springVelocity);
+            var netForce = suspensionForce - damperForce;
+            carRigidbody.AddForceAtPosition(rayPoint.up * netForce, rayPoint.position);
 #if DEBUG
-            if(forceToApply != 0f) Debug.DrawRay(rayPoint.position, rayPoint.up * forceToApply, Color.red);
+            if (suspensionForce != 0f)
+            {
+                Debug.DrawRay(rayPoint.position, rayPoint.up * netForce, Color.red);
+                Debug.Log(netForce);
+            }
 #endif
         }
 
         private void OnDrawGizmos()
         {
             if(rayPoint == null)  return;
-            
             Gizmos.color = Color.green;
             var totalRayLength = suspensionSettings.WheelRadius + suspensionSettings.RestLength;
             Gizmos.DrawRay(rayPoint.position, -rayPoint.up * totalRayLength);
-            Gizmos.DrawSphere(rayPoint.position - rayPoint.up * totalRayLength, suspensionSettings.WheelRadius);
+            Gizmos.DrawSphere(rayPoint.position - rayPoint.up * (totalRayLength - suspensionSettings.WheelRadius), suspensionSettings.WheelRadius);
             
         }
     }

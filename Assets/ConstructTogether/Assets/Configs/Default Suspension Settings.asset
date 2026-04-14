@@ -12,7 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43a2e088e5064fcdb4e114b2c6aa9acb, type: 3}
   m_Name: Default Suspension Settings
   m_EditorClassIdentifier: Assembly-CSharp::ConstructTogether.Assets.Scripts.Car.CarPhysics.SuspensionSettings
-  springStiffness: 5000
+  springStiffness: 15000
   restLength: 0.6
-  springTravel: 0.03
-  wheelRadius: 0.29
+  springTravel: 0.5
+  wheelRadius: 0.33
+  damperStiffness: 3408.2253
+  carRigidbody: {fileID: 0}
+  damperZeta: 0.44
