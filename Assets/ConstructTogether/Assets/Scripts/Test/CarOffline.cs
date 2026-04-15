@@ -1,5 +1,6 @@
 ﻿using System;
 using ConstructTogether.Assets.Scripts.Car.CarPhysics;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace ConstructTogether.Assets.Scripts.Test
@@ -9,11 +10,12 @@ namespace ConstructTogether.Assets.Scripts.Test
         private CarInputController _carInputController;
         [Header("Настройки")]
         public Rigidbody rb;
-        public float moveForce = 800f;
-        public float turnTorque = 300f;
         public static Action<Transform> OnSpawn;
         private Transform _transformToMove;
         [SerializeField] private Suspension[] suspensions;
+        [InlineEditor]
+        [SerializeField] private EngineSettings engineSettings;
+        [SerializeField] private Transform enginePoint;
 
         private void Start()
         {
@@ -21,18 +23,66 @@ namespace ConstructTogether.Assets.Scripts.Test
             _transformToMove = rb.transform;
         }
 
-        void FixedUpdate()
-        {
-            float forward = _carInputController.move.ReadValue<Vector2>().y;
-            float turn    = _carInputController.move.ReadValue<Vector2>().x;
-            CmdSendInput(forward, turn);
-        }
-        
+        private Vector2 movementInput = Vector2.zero;
+        private Vector3 localVelocity;
 
-        void CmdSendInput(float forward, float turn)
+        private void FixedUpdate()
         {
-            rb.AddForce(_transformToMove.forward * forward * moveForce, ForceMode.Force);
-            rb.AddTorque(_transformToMove.up * turn * turnTorque, ForceMode.Force);
+            movementInput = _carInputController.move.ReadValue<Vector2>();
+            CmdSendInput(movementInput.y, movementInput.x);
+        }
+
+        private void CmdSendInput(float forward, float turn)
+        {
+            Movement(forward, turn);
+        }
+
+        private void Movement(float forward, float turn)
+        {
+            Accelerate(forward);
+            var velocityRatio = CalculateVelocity();
+            Decelerate(velocityRatio);
+            Turn(turn, velocityRatio);
+        }
+
+        private float CalculateVelocity()
+        {
+            localVelocity = transform.InverseTransformDirection(rb.linearVelocity);
+            var carVelocityRatio = localVelocity.z / engineSettings.maxSpeed;
+            return carVelocityRatio;
+        }
+
+        private void Turn(float turn, float velocityRatio)
+        {
+            rb.AddTorque(engineSettings.steerStrength * turn * 
+                         engineSettings.turnSpeedCurve.Evaluate(Mathf.Abs(velocityRatio)) * 
+                         Mathf.Sign(velocityRatio) * rb.transform.up, 
+                ForceMode.Acceleration);
+        }
+
+        private void Decelerate(float velocityRatio)
+        {
+            rb.AddForceAtPosition(engineSettings.deceleration * 
+                                  Mathf.Abs(velocityRatio) 
+                                  * -rb.transform.forward,
+                enginePoint.position, 
+                ForceMode.Acceleration);
+        }
+
+        private void Accelerate(float forward)
+        {
+            if(localVelocity.z >= engineSettings.maxSpeed) return;
+            rb.AddForceAtPosition(engineSettings.acceleration * forward * rb.transform.forward,
+                enginePoint.position,
+                ForceMode.Acceleration);
+        }
+
+
+        private void OnDrawGizmos()
+        {
+            Debug.DrawRay(enginePoint.position, enginePoint.right * localVelocity.x, Color.red);
+            Debug.DrawRay(enginePoint.position, enginePoint.up * localVelocity.y, Color.green);
+            Debug.DrawRay(enginePoint.position, enginePoint.forward * localVelocity.z, Color.blue);
         }
     }
 }
