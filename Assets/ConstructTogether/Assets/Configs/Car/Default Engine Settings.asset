@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbdcb97a240745ba8c3861950ccd9b7c, type: 3}
   m_Name: Default Engine Settings
   m_EditorClassIdentifier: Assembly-CSharp::ConstructTogether.Assets.Scripts.Test.EngineSettings
-  maxSpeed: 50
-  acceleration: 15
+  maxSpeed: 80
+  acceleration: 25
   deceleration: 4
-  steerStrength: 160
+  steerStrength: 260
   turnSpeedCurve:
     serializedVersion: 2
     m_Curve:

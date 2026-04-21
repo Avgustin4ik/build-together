@@ -35,7 +35,6 @@ namespace ConstructTogether.Assets.Scripts.Car.CarPhysics
             if (suspensionForce != 0f)
             {
                 Debug.DrawRay(rayPoint.position, rayPoint.up * netForce, Color.red);
-                Debug.Log(netForce);
             }
 #endif
         }
